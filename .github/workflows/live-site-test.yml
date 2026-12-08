@@ -1,0 +1,34 @@
+name: Live site test
+# Opens the published GitHub Pages site in a real browser (desktop + mobile) and checks it works.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Wait for the live site to publish this commit
+        run: |
+          URL="https://tinytruthsai-sudo.github.io/enchanted-garden-wedding/"
+          for i in $(seq 1 40); do
+            if curl -fsS "$URL" | grep -q "enchanted"; then
+              if curl -fsS "${URL}js/app.js" | cmp -s - js/app.js && curl -fsS "${URL}js/world.js" | cmp -s - js/world.js; then echo "live and current"; exit 0; fi
+            fi
+            echo "waiting ($i)"; sleep 15
+          done
+          echo "::error::Site not live or not current after 10 minutes"; exit 1
+      - run: node .github/smoke/live-test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-screenshots
+          path: shots/
