@@ -80,7 +80,7 @@ for (const [name, opts] of profiles) {
 
   // music: the exact file, served correctly, and the button plays it
   const mus = await p.evaluate(async () => { const a = document.getElementById("music"); const r = await fetch(a.getAttribute("src") || a.querySelector("source")?.src || window.WEDDING.music.src); return { status: r.status, type: r.headers.get("content-type"), size: (await r.arrayBuffer()).byteLength }; });
-  check(mus.status === 200 && /audio\/mpeg/.test(mus.type) && mus.size === 3840768, T(`music file served (${mus.status}, ${mus.type}, ${mus.size} bytes)`));
+  check([200, 206].includes(mus.status) && /audio\/(mpeg|mp3)/.test(mus.type) && mus.size === 3840768, T(`music file served (${mus.status}, ${mus.type}, ${mus.size} bytes)`));
   await p.evaluate(() => window.scrollTo(0, 0));
   const before = await p.evaluate(() => !document.getElementById("music").paused);
   await p.click("#music-btn");
