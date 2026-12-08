@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Enchanted Garden — Arham &amp; Eliza · April 2027, Lahore</title>
+  <meta name="description" content="You are invited to the wedding celebrations of Arham Siddiqui and Eliza Noor, April 2027, Lahore. Touch the seed and awaken the Enchanted Garden.">
+  <meta name="theme-color" content="#06110d">
+  <style>html,body{background:#06110d;margin:0}</style>
+  <!-- Private wedding invitation: keep it out of search results. -->
+  <meta name="claude:search" content="none">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://tinytruthsai-sudo.github.io/enchanted-garden-wedding/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Enchanted Garden — Arham &amp; Eliza">
+  <meta property="og:description" content="Where Two Hearts Bloom Into One Forever. Touch the seed to open your invitation.">
+  <meta property="og:url" content="https://tinytruthsai-sudo.github.io/enchanted-garden-wedding/">
+  <meta property="og:image" content="https://tinytruthsai-sudo.github.io/enchanted-garden-wedding/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+SC:wght@500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/scenes.css">
+</head>
+<body class="intro loading">
+  <a class="skip-link" href="#tree-of-time">Skip to wedding details</a>
+
+  <!-- ===== THE GARDEN STAGE (opening + main garden world) ===== -->
+  <div id="stage" class="stage" aria-label="The Enchanted Garden">
+    <div id="world" class="world" role="group" aria-label="A moonlit enchanted garden with an ancient tree, a waterfall and a reflecting pond"><div id="camera" class="camera"></div></div>
+    <svg id="frame-left" class="frame frame-left" aria-hidden="true"></svg>
+    <svg id="frame-right" class="frame frame-right" aria-hidden="true"></svg>
+    <canvas id="fx" class="fx" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- Scene 1: the sleeping garden -->
+    <div id="opening-ui" class="opening-ui">
+      <p class="bismillah" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</p>
+      <p class="whisper">Every beautiful story begins with a little magic.</p>
+      <h1 class="opening-title">An Invitation to Celebrate Love</h1>
+      <div class="seed-prompt">
+        <button id="seed-btn" class="seed-btn" type="button">
+          <span class="seed-btn-dot" aria-hidden="true"></span>
+          Touch the Seed to Begin
+        </button>
+        <label class="music-choice">
+          <input type="checkbox" id="music-opt" checked>
+          <span class="music-choice-ui" aria-hidden="true"></span>
+          Awaken with music
+        </label>
+      </div>
+    </div>
+
+    <!-- Garden controls -->
+    <div id="garden-ui" class="garden-ui" aria-hidden="true">
+      <p class="garden-hint">Tap a glowing light to visit a celebration<span class="only-touch"> · drag to explore</span></p>
+      <div class="garden-actions">
+        <button type="button" class="leaf-btn" id="open-invite"><span class="long">The </span>Invitation</button>
+        <button type="button" class="leaf-btn" id="replay">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 1-7.4 5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 4v5h5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          Replay<span class="long"> the Awakening</span>
+        </button>
+      </div>
+      <a class="scroll-cue" href="#tree-of-time"><span>Wedding Details</span><i aria-hidden="true"></i></a>
+    </div>
+  </div>
+
+  <!-- Scene 4: the invitation, revealed between the branches -->
+  <div id="invite" class="invite" role="dialog" aria-modal="false" aria-labelledby="invite-names" hidden>
+    <div class="invite-card">
+      <svg class="arch-frame" viewBox="0 0 400 640" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="invite-body">
+        <div class="monogram-slot" data-monogram></div>
+        <p class="invite-kicker">Together with their families</p>
+        <h2 id="invite-names" class="names">
+          <span class="name" data-groom></span>
+          <span class="amp" aria-label="and">&amp;</span>
+          <span class="name" data-bride></span>
+        </h2>
+        <svg class="flourish" viewBox="0 0 240 24" aria-hidden="true"><path d="M2 12 C40 2 80 22 120 12 C160 2 200 22 238 12" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="120" cy="12" r="3" fill="currentColor"/></svg>
+        <p class="invite-request">request the pleasure of your company<br>at the celebration of their marriage</p>
+        <p class="invite-when"><span data-month></span><span class="dot" aria-hidden="true"></span><span data-location></span></p>
+        <div class="mini-countdown" data-mini-countdown aria-live="off"></div>
+        <button type="button" id="enter-garden" class="gold-btn">Enter the Garden</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <button type="button" id="skip-intro" class="hud-btn skip-intro">Skip Intro</button>
+  <button type="button" id="music-btn" class="music-btn" aria-pressed="false" aria-label="Play music">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-opacity=".55"/>
+      <g class="stems"><path class="s1" d="M13 28 V20"/><path class="s2" d="M18 28 V14"/><path class="s3" d="M23 28 V18"/><path class="s4" d="M28 28 V22"/></g>
+      <g class="buds"><circle cx="13" cy="19" r="1.6"/><circle cx="18" cy="13" r="1.6"/><circle cx="23" cy="17" r="1.6"/><circle cx="28" cy="21" r="1.6"/></g>
+    </svg>
+  </button>
+  <audio id="music" preload="none" loop></audio>
+
+  <!-- ===== WEDDING DETAILS (after entering the garden) ===== -->
+  <main id="content" class="content">
+    <section id="tree-of-time" class="tree-of-time" aria-labelledby="tot-title">
+      <div class="tot-bg" aria-hidden="true"></div>
+      <header class="section-head">
+        <p class="eyebrow">Carved into the heart of the ancient tree</p>
+        <h2 id="tot-title">The Tree of Time</h2>
+        <p class="section-sub" data-tot-sub></p>
+      </header>
+      <div class="tot-clock" id="tot-clock">
+        <svg class="tot-rings" viewBox="0 0 400 400" aria-hidden="true"></svg>
+        <canvas class="tot-sparks" aria-hidden="true"></canvas>
+        <div class="tot-grid" role="timer" aria-live="off" aria-label="Countdown to the Baraat">
+          <div class="tot-cell" data-unit="days"><b>--</b><span>Days</span></div>
+          <div class="tot-cell" data-unit="hours"><b>--</b><span>Hours</span></div>
+          <div class="tot-cell" data-unit="minutes"><b>--</b><span>Minutes</span></div>
+          <div class="tot-cell" data-unit="seconds"><b>--</b><span>Seconds</span></div>
+        </div>
+        <p class="tot-done" hidden></p>
+      </div>
+      <p class="tot-note">Counting down in Pakistan Standard Time. Each ring of the tree is a measure of time: gold for days, rose for hours, lavender for minutes and aqua for seconds.</p>
+    </section>
+
+    <section id="garden-path" class="garden-path" aria-labelledby="gp-title">
+      <header class="section-head">
+        <p class="eyebrow">Seven celebrations, seven corners of the garden</p>
+        <h2 id="gp-title">Follow the Lantern Path</h2>
+      </header>
+      <ol class="path-list" id="path-list"></ol>
+    </section>
+
+    <section class="prototype-note" aria-labelledby="pn-title">
+      <h2 id="pn-title">Still growing in this preview</h2>
+      <p>This is the first prototype for review. The awakening, the main garden, the Tree of Time and the Baraat destination are complete. The other six destinations, the family introduction, the couple’s story, the gallery, the RSVP reply card, sharing tools and the closing garden come in the next phase, after approval.</p>
+    </section>
+
+    <footer class="site-foot">
+      <p class="demo-flag">Demonstration invitation. All names, dates and venues are fictional.</p>
+      <p data-music-credit></p>
+    </footer>
+  </main>
+
+  <!-- ===== DESTINATION SCENES ===== -->
+  <div id="scene" class="scene" role="dialog" aria-modal="true" aria-label="Wedding destination" hidden>
+    <div class="scene-art" id="scene-art"></div>
+    <canvas class="scene-fx" id="scene-fx" aria-hidden="true"></canvas>
+    <div class="scene-scroll" id="scene-scroll">
+      <div class="scene-title" id="scene-title"></div>
+      <div class="scene-card-slot" id="scene-card"></div>
+    </div>
+    <nav class="scene-nav" aria-label="Destinations">
+      <button type="button" class="leaf-btn" id="scene-back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        Back to the Garden
+      </button>
+      <div class="scene-steps">
+        <button type="button" class="round-btn" id="scene-prev" aria-label="Previous celebration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <button type="button" class="round-btn" id="scene-next" aria-label="Next celebration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      </div>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/monogram.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/scenes/baraat.js"></script>
+  <script src="js/scenes/concept.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/opening.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

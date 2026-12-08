@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Destination scenes + invitation cards
+   ========================================================================== */
+.scene { position: fixed; inset: 0; z-index: 50; background: #050307; opacity: 0; transition: opacity .45s ease; }
+.scene.visible { opacity: 1; }
+.scene-art, .scene-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scene-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.scene-scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; z-index: 3; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 calc(var(--safe-t) + 70px)); mask-image: linear-gradient(transparent 0, #000 calc(var(--safe-t) + 70px)); }
+.scene-title { text-align: center; padding: calc(var(--safe-t) + 76px) 20px 0; opacity: 0; transform: translateY(-10px); transition: opacity 1.4s ease .6s, transform 1.4s ease .6s; text-shadow: 0 2px 16px rgba(0,0,0,.8); }
+.scene.visible .scene-title { opacity: 1; transform: none; }
+.scene-kicker { font-family: var(--sc); letter-spacing: .2em; font-size: .76rem; color: #e9cfa0; margin: 0; }
+.scene-title h2 { font-weight: 400; font-size: clamp(1.9rem, 7.6vw, 3rem); margin: 2px 0 0; line-height: 1.1; background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 10px rgba(0,0,0,.8)); }
+.scene-event { font-family: var(--script); font-size: clamp(1.7rem, 6vw, 2.3rem); margin: 0; color: #f6d9df; }
+.scene-card-slot { width: min(92vw, 440px); margin: 52vh auto calc(var(--safe-b) + 110px); }
+.scene .card { opacity: 0; transform: translateY(90px) scale(.92); filter: blur(6px); transition: opacity 1.4s ease, transform 1.8s cubic-bezier(.2,.8,.2,1), filter 1.4s ease; }
+.scene.card-in .card { opacity: 1; transform: none; filter: none; }
+.scene:not(.visible) .card { transition: opacity .25s ease; opacity: 0; }
+.scene-nav { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 26px 14px calc(var(--safe-b) + 14px); background: linear-gradient(transparent, rgba(0,0,0,.65)); pointer-events: none; }
+.scene-nav > * { pointer-events: auto; }
+.scene-steps { display: flex; gap: 8px; }
+.round-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(217,183,121,.55); background: rgba(6,17,13,.6); color: #f1dfb2; display: grid; place-items: center; backdrop-filter: blur(6px); }
+.round-btn svg { width: 20px; height: 20px; }
+@media (min-width: 900px) {
+  .scene-card-slot { margin: 14vh 6vw 120px auto; }
+  .scene-title { text-align: left; padding: calc(var(--safe-t) + 84px) 0 0 5vw; position: absolute; top: 0; left: 0; max-width: 30vw; }
+  /* soft night vignette so fairy-light strings never cut through the lettering */
+  .scene-title::before { content: ""; position: absolute; z-index: -1; left: -6vw; top: 0; width: calc(100% + 16vw); height: calc(100% + 70px); background: radial-gradient(ellipse 60% 62% at 38% 52%, rgba(14,4,10,.86), rgba(14,4,10,.55) 55%, transparent 78%); pointer-events: none; }
+}
+
+/* ---------------- Baraat scene states ---------------- */
+.concept .fairy { animation: twinkle 3s ease-in-out infinite; }
+.baraat .b-veil { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 70% 60% at 50% 55%, rgba(14,3,8,.72), rgba(5,1,3,.88)); transition: opacity 2.6s ease; }
+.baraat.s-path .b-veil { opacity: .78; }
+.baraat.s-canopy .b-veil { opacity: .45; }
+.baraat.s-stage .b-veil { opacity: 0; }
+.baraat .b-fairyA, .baraat .b-fairyB { opacity: .3; transition: opacity 2s ease .6s; }
+.baraat.s-path .b-fairyA, .baraat.s-path .b-fairyB { opacity: 1; }
+.baraat.s-stage .b-fairyA { animation: layerShimmer 2.6s ease-in-out infinite; }
+.baraat.s-stage .b-fairyB { animation: layerShimmer 3.4s ease-in-out infinite 1.2s; }
+.baraat .lamp .lglow, .baraat .diya .dglow, .baraat .diya .flame { opacity: 0; }
+.baraat.s-path .lamp .lglow, .baraat.s-path .diya .dglow, .baraat.s-path .diya .flame { opacity: 1; transition: opacity 1s ease var(--d); }
+.baraat .lamp .lcore { transition: fill .8s ease var(--d); }
+.baraat.s-path .lamp .lcore { fill: #ffe2a0; }
+.baraat.s-mono .b-glows { animation: layerFlicker 3.6s ease-in-out infinite 1s; }
+.baraat .b-water { opacity: 0; transition: opacity 2s ease 1s; }
+.baraat.s-path .b-water { opacity: 1; }
+.baraat .b-refl path { animation: fall 2.6s linear infinite; }
+.baraat .bed .bloom-in { transform: scale(0); transform-box: fill-box; transform-origin: 50% 100%; }
+.baraat.s-bloom .bed .bloom-in { transform: scale(1); transition: transform .8s cubic-bezier(.2,1.4,.4,1) var(--d); }
+.baraat .b-canopy { opacity: 0; transform: translateY(-40px); transition: opacity 1.6s ease, transform 1.8s cubic-bezier(.2,.8,.2,1); }
+.baraat.s-canopy .b-canopy { opacity: 1; transform: none; }
+.baraat .b-curtain { transform: scaleY(0); transform-box: fill-box; transform-origin: 50% 0; }
+.baraat.s-canopy .b-curtain { transform: scaleY(1); transition: transform 1.8s cubic-bezier(.3,.1,.2,1) .4s; }
+.baraat .b-arch-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.baraat.s-canopy .b-arch-line { stroke-dashoffset: 0; transition: stroke-dashoffset 2s ease .2s; }
+.baraat .b-arch-roses use { opacity: 0; }
+.baraat.s-canopy .b-arch-roses use { opacity: 1; transition: opacity .5s ease calc(.4s + var(--d)); }
+.baraat .b-stageglow, .baraat .chglow { opacity: 0; transition: opacity 1.8s ease; }
+.baraat.s-stage .b-stageglow, .baraat.s-stage .chglow { opacity: 1; }
+.baraat .b-spots path { opacity: 0; }
+.baraat.s-stage .b-spots path { opacity: .85; transition: opacity 1.2s ease var(--d); }
+.baraat .b-mono { opacity: 0; transform: translateY(14px) scale(.9); transform-box: fill-box; transform-origin: center; transition: opacity 2s ease, transform 2.2s cubic-bezier(.2,.8,.2,1); }
+.baraat.s-mono .b-mono { opacity: 1; transform: none; }
+.baraat .b-monoglow { opacity: 0; transition: opacity 2s ease; }
+.baraat.s-mono .b-monoglow { opacity: 1; }
+.baraat .b-jali { opacity: .7; }
+.scene-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.b-fairyA, .b-fairyB, .b-glows { will-change: opacity; }
+@media (max-width: 899px) { .scene:has(.s-mono) .scene-title { opacity: 0; transition: opacity 1s ease; } }
+
+/* ---------------- shared card details ---------------- */
+.card { position: relative; color: #3b2a22; }
+.ev-kicker { font-family: var(--sc); letter-spacing: .18em; font-size: .78rem; margin: 0; }
+.ev-title { font-weight: 500; font-size: clamp(1.7rem, 6.6vw, 2.2rem); line-height: 1.1; margin: 6px 0 8px; }
+.ev-message { font-style: italic; font-size: 1.06rem; line-height: 1.5; margin: 0 0 14px; }
+.ev-details { margin: 0 0 14px; display: grid; gap: 0; }
+.ev-row { display: grid; grid-template-columns: 7.2em 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid rgba(168,122,50,.3); text-align: left; }
+.ev-row:last-child { border-bottom: 1px solid rgba(168,122,50,.3); }
+.ev-row dt { font-family: var(--sc); letter-spacing: .14em; font-size: .78rem; padding-top: 3px; color: #8a6a3a; }
+.ev-row dd { margin: 0; font-size: 1.06rem; line-height: 1.35; }
+.ev-row dd small { display: block; font-size: .8rem; color: #8a7a6a; font-style: italic; }
+.ev-row dd small.fictional { color: #a0566a; }
+.ev-date .wd { font-weight: 600; }
+.ev-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 6px; }
+.cal-wrap { position: relative; }
+.cal-menu { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); min-width: 220px; z-index: 5; background: #fffaf0; border: 1px solid #d9b779; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.25); padding: 6px; display: flex; flex-direction: column; }
+.cal-menu[hidden] { display: none; }
+.cal-menu a, .cal-menu button { display: block; text-align: left; padding: 11px 14px; border-radius: 8px; color: #3b2a22; text-decoration: none; background: none; border: 0; font-size: 1rem; }
+.cal-menu a:hover, .cal-menu button:hover { background: #f4e9d2; }
+.card .ghost-btn { color: #7a4a2a; }
+.card .mini-countdown { color: #6b5a4a; }
+.card .mini-countdown b { color: #5c0f24; }
+.card .mini-countdown .mc-label { color: #8a6a3a; }
+
+/* ---------------- Baraat: layered jharokha card ---------------- */
+.card-jharokha { text-align: center; }
+.card-jharokha .layer-back { position: absolute; inset: 40px -10px -12px -10px; border-radius: 6px; transform: rotate(-1.6deg);
+  background: linear-gradient(160deg, #6b1430, #3a0716 70%); box-shadow: 0 30px 70px rgba(0,0,0,.6), inset 0 0 0 1px rgba(244,220,154,.5), inset 0 0 0 7px #4a0b1d, inset 0 0 0 8px rgba(244,220,154,.35); }
+.card-jharokha .layer-paper { position: relative; filter: drop-shadow(0 10px 24px rgba(0,0,0,.35)); }
+.card-jharokha .card-body { position: relative; background: #f8f1e3; padding: 0 9% 34px;
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(217,183,121,.18), transparent 60%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.card-jharokha .card-body::before, .card-jharokha .card-body::after { content: ""; position: absolute; pointer-events: none; border: 1.6px solid transparent; border-top: 0;
+  border-image: linear-gradient(180deg, #c79a4b, #f4dc9a 50%, #a87a32) 1; }
+.card-jharokha .card-body::before { inset: 0 2.5% 10px; }
+.card-jharokha .card-body::after { inset: 0 4.5% 18px; border-width: .8px; }
+.card-jharokha .vellum { margin: -26px -2% 14px; padding: 4px 10px 12px; border-radius: 0 0 50% 50% / 0 0 22px 22px;
+  background: linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.6)); backdrop-filter: blur(2px); border-bottom: 1px solid rgba(199,154,75,.35); }
+.card-jharokha .card-mono { margin: 0 auto 2px; }
+.card-jharokha .ev-kicker { color: #8e1c3a; }
+.card-jharokha .ev-title { color: #5c0f24; }
+.card-jharokha .ev-families { font-family: var(--sc); letter-spacing: .1em; font-size: .85rem; color: #7a5a3a; margin: 0 0 10px; display: flex; flex-direction: column; line-height: 1.35; }
+.card-jharokha .ev-families i { font-family: var(--serif); font-size: .9rem; color: #a87a32; }
+.card-jharokha .ev-names { display: flex; flex-direction: column; align-items: center; margin: 0 0 16px; }
+.card-jharokha .ev-names span { font-family: var(--script); font-size: clamp(1.9rem, 8vw, 2.4rem); line-height: 1.15; color: #6b1430; }
+.card-jharokha .ev-names i { font-family: var(--sc); font-style: normal; letter-spacing: .3em; font-size: .72rem; color: #a87a32; }
+.card-jharokha .corner { position: absolute; width: 54px; height: 54px; color: #b48a3e; bottom: 24px; }
+.card-jharokha .corner.bl { left: 7%; transform: rotate(-90deg); }
+.card-jharokha .corner.br { right: 7%; transform: rotate(180deg); }
+.card-jharokha .gold-btn { color: #3a0716; }
+.card-jharokha .ev-actions { position: relative; z-index: 2; padding-bottom: 30px; }
+
+/* ---------------- concept folio card ---------------- */
+.card-folio { border-radius: 4px; overflow: hidden; background: #faf5ea; box-shadow: 0 30px 70px rgba(0,0,0,.55); text-align: center; }
+.card-folio .folio-band { height: 92px; background: linear-gradient(120deg, var(--c1), var(--c4) 45%, var(--c2) 75%, var(--c3)); position: relative; }
+.card-folio .folio-band::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 26px; background: #faf5ea; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.card-folio .card-body { position: relative; padding: 4px 9% 30px; }
+.card-folio .corner { position: absolute; width: 44px; height: 44px; color: var(--c3); top: -10px; }
+.card-folio .corner.tl { left: 12px; } .card-folio .corner.tr { right: 12px; transform: scaleX(-1); }
+.card-folio .ev-kicker { color: #6b5a4a; }
+.card-folio .ev-title { color: #2c2420; }
+.phase-note { margin: 16px 0 0; font-size: .88rem; font-style: italic; color: #8a7a6a; }
